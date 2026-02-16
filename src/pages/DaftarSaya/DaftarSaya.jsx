@@ -1,3 +1,27 @@
+/*
+ * 📄 FILE: DaftarSaya.jsx (Halaman Daftar Film Favorit)
+ * ──────────────────────────────────────────────────
+ * 1. Tujuan File:
+ *    Menampilkan halaman "Daftar Saya" — koleksi film yang sudah
+ *    ditambahkan user ke watchlist. Film ditampilkan dalam format grid.
+ *    Jika belum ada film, tampilkan pesan kosong.
+ *
+ * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
+ *    - App.jsx → Me-render halaman ini saat URL-nya "/daftar-saya".
+ *    - Menerima props: watchlist (array film), addToWatchlist,
+ *      removeFromWatchlist, isInWatchlist dari App.jsx.
+ *
+ * 3. Interaksi Keluar (File ini memanggil apa saja?):
+ *    - Navbar → Navigasi di atas.
+ *    - Footer → Bagian bawah halaman.
+ *    - EpisodeBadge & Top10Badge → Lencana/badge kecil di poster film.
+ *    - HoverCard → Kartu popup yang muncul saat hover di poster film.
+ *
+ * 4. Logika Utama:
+ *    Terima data watchlist dari props → jika kosong, tampilkan pesan →
+ *    jika ada, tampilkan grid poster film → saat mouse hover di poster,
+ *    tampilkan HoverCard dengan info detail dan tombol hapus dari daftar.
+ */
 import './DaftarSaya.css';
 import Navbar from '../../components/Navbar/Navbar';
 import Footer from '../../components/Footer/Footer';

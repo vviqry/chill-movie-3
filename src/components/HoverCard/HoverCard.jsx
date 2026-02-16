@@ -1,3 +1,26 @@
+/*
+ * 📄 FILE: HoverCard.jsx (Kartu Popup Detail Film)
+ * ──────────────────────────────────────────────────
+ * 1. Tujuan File:
+ *    Menampilkan "kartu melayang" (popup card) saat user mengarahkan mouse
+ *    ke poster film vertikal. Kartu ini berisi gambar horizontal film,
+ *    tombol aksi (Play, Tambah/Hapus Watchlist, More Info), badge usia,
+ *    durasi, dan genre. Mirip gaya Netflix.
+ *
+ * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
+ *    - MovieRow.jsx → Muncul saat hover di poster vertikal di carousel film.
+ *    - DaftarSaya.jsx → Muncul saat hover di poster film di halaman watchlist.
+ *    - Menerima props: movie (data film), fungsi watchlist, onMouseLeave.
+ *
+ * 3. Interaksi Keluar (File ini memanggil apa saja?):
+ *    - HoverCard.module.css → Styling popup card (ukuran, shadow, animasi).
+ *
+ * 4. Logika Utama:
+ *    Terima data film → ubah path gambar dari vertikal (V_) ke horizontal (H_)
+ *    → cek apakah film sudah ada di watchlist → render kartu dengan gambar
+ *    horizontal, tombol play/watchlist/info, badge usia, durasi, dan genre →
+ *    klik tombol + untuk add/remove watchlist.
+ */
 import styles from './HoverCard.module.css';
 
 const HoverCard = ({ 

@@ -1,3 +1,23 @@
+/*
+ * 📄 FILE: Footer.jsx (Komponen Bagian Bawah Halaman)
+ * ──────────────────────────────────────────────────
+ * 1. Tujuan File:
+ *    Menampilkan bagian paling bawah halaman. Berisi logo Chill,
+ *    copyright, daftar link genre film, dan link bantuan (FAQ, Kontak, dll).
+ *    Di mobile, daftar link bisa dibuka/tutup (accordion).
+ *
+ * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
+ *    - Home.jsx, DaftarSaya.jsx → Dipasang di paling bawah halaman.
+ *
+ * 3. Interaksi Keluar (File ini memanggil apa saja?):
+ *    - ChillLogo → Logo "CHILL" di bagian kiri footer.
+ *    - Footer.module.css → Styling footer (layout, warna, responsive).
+ *
+ * 4. Logika Utama:
+ *    Render footer 2 kolom: kiri (logo + copyright), kanan (Genre + Bantuan) →
+ *    daftar Genre dan Bantuan bisa di-toggle buka/tutup (accordion) →
+ *    link Genre ditampilkan dalam grid 2 kolom.
+ */
 import { useState } from 'react';
 import styles from './Footer.module.css';
 import ChillLogo from '../ChillLogo/ChillLogo';

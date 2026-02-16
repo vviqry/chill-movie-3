@@ -1,3 +1,29 @@
+/*
+ * 📄 FILE: Home.jsx (Halaman Beranda)
+ * ──────────────────────────────────────────────────
+ * 1. Tujuan File:
+ *    Ini adalah halaman utama yang dilihat user setelah login.
+ *    Menampilkan banner Hero di atas, lalu deretan film per kategori
+ *    (Melanjutkan Tonton, Top Rating, Film Trending, Rilis Baru).
+ *
+ * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
+ *    - App.jsx → Me-render halaman ini saat URL-nya "/" (root).
+ *    - Menerima props watchlist (addToWatchlist, removeFromWatchlist, isInWatchlist)
+ *      dari App.jsx untuk fitur "Daftar Saya".
+ *
+ * 3. Interaksi Keluar (File ini memanggil apa saja?):
+ *    - Navbar → Navigasi di atas halaman.
+ *    - Hero → Banner besar di atas (poster film unggulan).
+ *    - MovieRow → Baris-baris carousel film per kategori.
+ *    - Footer → Bagian bawah halaman (link genre, bantuan, copyright).
+ *    - api.js (getMovies) → Mengambil data film dari server.
+ *
+ * 4. Logika Utama:
+ *    Saat halaman dibuka → panggil getMovies() dari api.js →
+ *    simpan hasil di state "movies" → filter film berdasarkan kategori →
+ *    kirim data ke masing-masing komponen MovieRow → tampilkan di layar.
+ *    Jika loading, tampilkan teks loading. Jika error, tampilkan pesan error.
+ */
 import { useState, useEffect } from "react";
 import "./Home.css";
 import Navbar from "../../components/Navbar/Navbar";

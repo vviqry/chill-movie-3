@@ -1,3 +1,27 @@
+/*
+ * 📄 FILE: MovieRow.jsx (Komponen Baris Carousel Film)
+ * ──────────────────────────────────────────────────
+ * 1. Tujuan File:
+ *    Menampilkan satu baris/deretan film yang bisa di-scroll horizontal
+ *    (seperti carousel Netflix). Digunakan berulang kali untuk setiap kategori
+ *    film (Melanjutkan Tonton, Top Rating, Film Trending, Rilis Baru).
+ *
+ * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
+ *    - Home.jsx → Memanggil MovieRow beberapa kali dengan judul & data film berbeda.
+ *    - Menerima props: title (judul kategori), movies (array film), isVertical
+ *      (poster tegak/tidur), dan fungsi-fungsi watchlist.
+ *
+ * 3. Interaksi Keluar (File ini memanggil apa saja?):
+ *    - EpisodeBadge & Top10Badge → Lencana kecil di pojok poster film.
+ *    - HoverCard → Kartu popup detail saat hover di poster vertikal.
+ *    - MovieRow.module.css → Styling carousel, kartu film, dan tombol panah.
+ *
+ * 4. Logika Utama:
+ *    Render judul kategori + container scroll horizontal → map data movies
+ *    jadi kartu-kartu film (gambar + info) → tombol panah kiri/kanan
+ *    untuk scroll 300px → jika poster vertikal dan di-hover, tampilkan HoverCard.
+ *    Menggunakan useRef untuk mengontrol scroll DOM secara langsung.
+ */
 import { useRef, useState } from 'react';
 import styles from './MovieRow.module.css';
 import { EpisodeBadge, Top10Badge } from '../Badges';

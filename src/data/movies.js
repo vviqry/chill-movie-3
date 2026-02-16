@@ -1,3 +1,25 @@
+/*
+ * 📄 FILE: movies.js (Data Layer)
+ * ──────────────────────────────────────────────────
+ * 1. Tujuan File:
+ *    File ini adalah "gudang data film lokal" atau "katalog film dummy".
+ *    Berisi daftar film yang sudah ditulis langsung di kode (hardcoded),
+ *    lengkap dengan judul, path gambar, rating, dan kategori-kategorinya.
+ *    Data ini dipakai sebagai cadangan / contoh saat server API belum jalan.
+ *
+ * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
+ *    - Bisa di-import oleh halaman manapun yang butuh data film lokal.
+ *    - Saat ini sebagai referensi data dummy (horizontal & vertical movies).
+ *
+ * 3. Interaksi Keluar (File ini memanggil apa saja?):
+ *    - Tidak memanggil file lain. Ini murni file data (seperti database mini).
+ *
+ * 4. Logika Utama:
+ *    Definisikan array film per kategori (Melanjutkan Tonton, Top Rating,
+ *    Film Trending, Rilis Baru) → generate film horizontal (h1-h37) dan
+ *    vertikal (v1-v33) secara otomatis pakai loop → export semuanya
+ *    supaya bisa dipakai di komponen lain.
+ */
 const melanjutkanTontonMovies = [
   { id: 1, title: "Don't Look Up", image: '/H_DLU.png', rating: '4.5/5' },
   { id: 2, title: 'All of Us Are Dead', image: '/H_AOUAD.png', rating: '4.6/5' },
