@@ -1,26 +1,6 @@
-/*
- * 📄 FILE: api.js (Services Layer)
- * ──────────────────────────────────────────────────
- * 1. Tujuan File:
- *    File ini adalah "kurir data" atau "pabrik pengambil data" dari server.
- *    Semua komunikasi antara aplikasi dan server backend (API) dilakukan di sini.
- *    Bayangkan seperti pelayan restoran yang mengambil pesanan dari dapur (server).
- *
- * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
- *    - Home.jsx → Memanggil getMovies() untuk mengambil daftar film dari server.
- *    - (Bisa dipanggil file lain di masa depan untuk create/update/delete film).
- *
- * 3. Interaksi Keluar (File ini memanggil apa saja?):
- *    - axios → Library untuk mengirim request HTTP ke server (GET, POST, PUT, DELETE).
- *    - .env (VITE_API_BASE_URL) → Alamat server diambil dari file environment.
- *
- * 4. Logika Utama:
- *    Buat instance axios dengan baseURL dari .env → sediakan 4 fungsi CRUD:
- *    getMovies (ambil semua film), createMovie (tambah film baru),
- *    updateMovie (edit film), deleteMovie (hapus film) →
- *    setiap fungsi mengirim request ke server dan mengembalikan hasilnya.
- */
+
 import axios from 'axios';
+import { movieCategories } from '../data/movies';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -29,13 +9,53 @@ const api = axios.create({
   },
 });
 
+const firebaseApi = axios.create({
+  baseURL: import.meta.env.VITE_FIREBASE_DB_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+const setupInterceptors = (instance, name) => {
+  instance.interceptors.request.use(
+    (config) => {
+      console.log(`📤 [${name}] ${config.method.toUpperCase()} ${config.url}`);
+      return config;
+    },
+    (error) => {
+      console.error(`❌ [${name}] Request Error:`, error.message);
+      return Promise.reject(error);
+    }
+  );
+
+  instance.interceptors.response.use(
+    (response) => {
+      console.log(`📥 [${name}] ${response.status} ${response.config.url}`);
+      return response;
+    },
+    (error) => {
+      console.error(`❌ [${name}] Response Error: ${error.response?.status || 'Network Error'} ${error.config?.url}`);
+      return Promise.reject(error);
+    }
+  );
+};
+
+setupInterceptors(api, 'MockAPI');
+setupInterceptors(firebaseApi, 'Firebase');
+
 export const getMovies = async () => {
   try {
     const response = await api.get('/movies');
     return response.data;
   } catch (error) {
-    console.error("Error fetching movies:", error);
-    throw error;
+    console.warn("API tidak tersedia, menggunakan data lokal.", error.message);
+    const allMovies = [];
+    Object.entries(movieCategories).forEach(([category, movies]) => {
+      movies.forEach(movie => {
+        allMovies.push({ ...movie, category });
+      });
+    });
+    return allMovies;
   }
 };
 
@@ -65,6 +85,77 @@ export const deleteMovie = async (id) => {
     return response.data;
   } catch (error) {
     console.error("Error deleting movie:", error);
+    throw error;
+  }
+};
+
+export const getWatchlist = async () => {
+  try {
+    const response = await firebaseApi.get('/watchlist.json');
+    const data = response.data;
+
+    if (!data) return []; 
+
+    return Object.entries(data).map(([firebaseKey, movie]) => ({
+      ...movie,
+      firebaseKey, 
+    }));
+  } catch (error) {
+    console.error("Error fetching watchlist:", error);
+    throw error;
+  }
+};
+
+export const addWatchlistItem = async (movie) => {
+  try {
+    
+    const { firebaseKey, ...movieData } = movie;
+    const response = await firebaseApi.post('/watchlist.json', movieData);
+    return {
+      ...movieData,
+      firebaseKey: response.data.name, 
+    };
+  } catch (error) {
+    console.error("Error adding to watchlist:", error);
+    throw error;
+  }
+};
+
+export const removeWatchlistItem = async (firebaseKey) => {
+  try {
+    await firebaseApi.delete(`/watchlist/${firebaseKey}.json`);
+    return firebaseKey;
+  } catch (error) {
+    console.error("Error removing from watchlist:", error);
+    throw error;
+  }
+};
+
+export const getProfile = async () => {
+  try {
+    const response = await firebaseApi.get('/profile.json');
+    if (!response.data) {
+      
+      return {
+        username: 'William',
+        email: 'william1980@gmail.com',
+        password: '************',
+        avatar: '/avatar.png',
+      };
+    }
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching profile:", error);
+    throw error;
+  }
+};
+
+export const updateProfile = async (profileData) => {
+  try {
+    const response = await firebaseApi.put('/profile.json', profileData);
+    return response.data;
+  } catch (error) {
+    console.error("Error updating profile:", error);
     throw error;
   }
 };

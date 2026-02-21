@@ -1,24 +1,4 @@
-/*
- * 📄 FILE: Navbar.jsx (Komponen Navigasi Atas)
- * ──────────────────────────────────────────────────
- * 1. Tujuan File:
- *    Menampilkan bar navigasi di bagian atas halaman. Berisi logo Chill,
- *    menu (Series, Film, Daftar Saya), dan avatar user dengan dropdown
- *    (Profil Saya, Ubah Premium, Keluar).
- *
- * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
- *    - Home.jsx, DaftarSaya.jsx, Playground.jsx → Dipakai di atas setiap halaman utama.
- *
- * 3. Interaksi Keluar (File ini memanggil apa saja?):
- *    - ChillLogo → Menampilkan logo "CHILL" di kiri navbar.
- *    - react-router-dom (Link) → Untuk navigasi tanpa reload halaman.
- *    - Navbar.module.css → Styling khusus navbar.
- *
- * 4. Logika Utama:
- *    Render navbar dengan 2 bagian: kiri (logo + menu link) dan kanan
- *    (avatar user) → klik avatar membuka/tutup dropdown menu →
- *    dropdown berisi link ke Profil, Premium, dan Keluar (ke /login).
- */
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Navbar.module.css';
@@ -57,10 +37,10 @@ const Navbar = () => {
 
           {isDropdownOpen && (
             <div className={styles.dropdown}>
-              <a href="#" className={styles.dropdownItem}>
+              <Link to="/profil" className={styles.dropdownItem}>
                 <img src="/akun.png" alt="Profil" className={styles.dropdownIcon} />
                 Profil Saya
-              </a>
+              </Link>
               <a href="#" className={styles.dropdownItem}>
                 <img src="/star.png" alt="Premium" className={styles.dropdownIcon} />
                 Ubah Premium
@@ -78,4 +58,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

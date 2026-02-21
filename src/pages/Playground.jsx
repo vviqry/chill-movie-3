@@ -1,22 +1,4 @@
-/*
- * 📄 FILE: Playground.jsx (Halaman Test Komponen)
- * ──────────────────────────────────────────────────
- * 1. Tujuan File:
- *    Halaman khusus untuk developer. Digunakan untuk menguji/test
- *    komponen-komponen secara terpisah (seperti Button dan Navbar)
- *    tanpa harus membuka halaman sesungguhnya.
- *
- * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
- *    - App.jsx → Me-render halaman ini saat URL-nya "/test".
- *
- * 3. Interaksi Keluar (File ini memanggil apa saja?):
- *    - Button → Untuk test tampilan tombol (variant primary & google).
- *    - Navbar → Untuk test tampilan navigasi.
- *
- * 4. Logika Utama:
- *    Render area test dengan border putus-putus → tampilkan komponen
- *    Button dan Navbar di dalam box masing-masing untuk dicek tampilannya.
- */
+
 import Button from "../components/Button/Button"; 
 import Navbar from "../components/Navbar/Navbar";
 

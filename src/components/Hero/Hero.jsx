@@ -1,22 +1,4 @@
-/*
- * 📄 FILE: Hero.jsx (Komponen Banner Utama)
- * ──────────────────────────────────────────────────
- * 1. Tujuan File:
- *    Menampilkan banner/poster besar di bagian atas halaman Home.
- *    Berisi gambar background film unggulan ("Duty After School"),
- *    judul, deskripsi, tombol "Mulai" & "Selengkapnya", badge usia, dan tombol mute.
- *
- * 2. Interaksi Masuk (Siapa yang memanggil file ini?):
- *    - Home.jsx → Dipasang tepat di bawah Navbar pada halaman beranda.
- *
- * 3. Interaksi Keluar (File ini memanggil apa saja?):
- *    - Hero.module.css → Styling khusus hero section (gambar full-width, gradient, dll).
- *
- * 4. Logika Utama:
- *    Render section dengan background gambar hero.png → overlay gradient gelap →
- *    tampilkan judul + deskripsi + tombol aksi (Mulai, Selengkapnya) →
- *    badge usia "18+" dan tombol volume/mute di sebelah kanan.
- */
+
 import styles from './Hero.module.css';
 
 const Hero = () => {
